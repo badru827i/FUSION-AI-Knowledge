@@ -1,0 +1,23 @@
+name: Desktop Lite tests
+
+on:
+  push:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/desktop-lite-tests.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/desktop-lite-tests.yml"
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        working-directory: desktop
+        run: python -m unittest discover -s tests -v
