@@ -1,0 +1,2 @@
+# Core text-knowledge MVP uses Python standard library only.
+# Optional image support will be added in a later phase.
